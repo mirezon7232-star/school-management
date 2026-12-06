@@ -1,0 +1,76 @@
+{{define "teacher_schedule_panel"}}
+
+<section class="panel admin-only" id="schedulePanel">
+  <h3>Teacher schedule</h3>
+
+
+  <div class="today-box teacher-only" id="myTodayBox"></div>
+
+  <div class="list-tools">
+    <label for="scheduleTeacher">Show routine of</label>
+    <select id="scheduleTeacher"></select>
+
+    
+    <label for="scheduleClass">or class</label>
+    <select id="scheduleClass">
+      <option value="">Choose a class</option>
+    </select>
+
+
+    <button class="btn outline" type="button" id="printRoutine">Print routine</button>
+  </div>
+
+  <p class="hint" id="routineTitle"></p>
+
+  <div class="week-grid" id="weekGrid"></div>
+
+  <form id="periodForm" style="margin-top:20px">
+    <h4 class="form-subtitle">Add a class to the routine</h4>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="pdTeacher">Teacher *</label>
+        <select id="pdTeacher" required></select>
+      </div>
+      <div class="field">
+        <label for="pdDay">Day *</label>
+        <select id="pdDay">
+          <option>Sunday</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pdStart">Start *</label>
+        <input id="pdStart" type="time" required value="09:00">
+      </div>
+      <div class="field">
+        <label for="pdEnd">End *</label>
+        <input id="pdEnd" type="time" required value="09:45">
+      </div>
+      <div class="field">
+        <label for="pdClass">Class *</label>
+        <input id="pdClass" required maxlength="50" list="classOptions">
+      </div>
+      <div class="field">
+        <label for="pdSection">Section</label>
+        <input id="pdSection" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="pdSubject">Subject *</label>
+        <input id="pdSubject" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="pdRoom">Room</label>
+        <input id="pdRoom" maxlength="30" placeholder="e.g. 204">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add to routine</button>
+    </div>
+  </form>
+</section>
+{{end}}

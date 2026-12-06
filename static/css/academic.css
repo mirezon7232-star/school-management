@@ -1,0 +1,203 @@
+
+.field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 12px 13px;
+  font: inherit;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1769aa18;
+  outline: none;
+}
+
+.field input[type="checkbox"] {
+  width: auto;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+.academic-year-line {
+  margin: -4px 0 10px;
+  font-weight: 700;
+}
+
+.full-text {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.tag.due-soft {
+  background: #eef2f6;
+  color: var(--blue);
+}
+
+/* ---------- Syllabus ---------- */
+
+.syllabus-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: white;
+}
+
+.syllabus-card-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.syllabus-topics {
+  margin: 8px 0;
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.syllabus-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Notice ---------- */
+
+.notice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.notice-head h3 {
+  margin: 0;
+}
+
+.notice-tabs {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.notice-tab {
+  border: 0;
+  background: white;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.notice-tab + .notice-tab {
+  border-left: 1px solid var(--line);
+}
+
+.notice-tab.active {
+  background: var(--navy);
+  color: white;
+}
+
+.notice-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: white;
+}
+
+.notice-card.notice-exam    { border-left-color: var(--gold); }
+.notice-card.notice-holiday { border-left-color: var(--green); }
+.notice-card.notice-pinned  { background: #fffcf2; }
+
+.notice-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.notice-type {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--blue);
+}
+
+.notice-exam .notice-type    { color: #8a5a00; }
+.notice-holiday .notice-type { color: var(--green); }
+
+.notice-pin {
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-weight: 700;
+}
+
+.notice-date {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.notice-title {
+  margin: 6px 0 4px;
+  font-size: 16px;
+}
+
+.notice-when {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 14px;
+}
+
+.notice-foot .danger,
+.syllabus-foot .danger {
+  background: #fff0ee;
+  color: var(--red);
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.notice-body {
+  margin: 6px 0 0;
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.notice-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.public-notices {
+  background: #f5f8fc;
+  padding: 56px 20px;
+}
+
+.public-notices-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.public-notices h2 {
+  font-size: 30px;
+  margin: 0 0 16px;
+}

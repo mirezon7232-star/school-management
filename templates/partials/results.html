@@ -1,0 +1,58 @@
+{{define "results_panel"}}
+
+<section class="panel admin-only" id="resultsPanel">
+  <h3>Results and merit list</h3>
+
+  <div class="filter-row">
+    <div class="field">
+      <label for="rsExam">Exam</label>
+      <select id="rsExam"></select>
+    </div>
+    <div class="field">
+      <label for="rsClass">Class</label>
+      <select id="rsClass"></select>
+    </div>
+    <div class="field">
+      <label for="rsSection">Section</label>
+      <select id="rsSection"></select>
+    </div>
+    <button class="btn primary" type="button" id="rsShow">Show merit list</button>
+    <button class="btn outline" type="button" id="rsPrint">Print merit list</button>
+  </div>
+
+  <div id="meritOutput"></div>
+</section>
+{{end}}
+
+{{define "my_results_panel"}}
+
+<section class="panel student-only" id="myResultsPanel">
+  <h3>My results</h3>
+
+  <div class="filter-row">
+    <div class="field">
+      <label for="myExam">Exam</label>
+      <select id="myExam"></select>
+    </div>
+    <button class="btn outline" type="button" id="myResultPrint">Print report card</button>
+  </div>
+
+  <div id="myResultOutput"></div>
+</section>
+{{end}}
+
+{{define "report_card_modal"}}
+
+<div class="modal-bg" id="reportCardModal" style="display:none">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reportCardTitle">
+    <div class="modal-head">
+      <h3 id="reportCardTitle">Report card</h3>
+      <div>
+        <button class="btn primary" type="button" id="reportCardPrint">Print</button>
+        <button class="btn outline" type="button" id="reportCardClose">Close</button>
+      </div>
+    </div>
+    <div id="reportCardBox"></div>
+  </div>
+</div>
+{{end}}

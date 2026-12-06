@@ -1,0 +1,142 @@
+{{define "library_panels"}}
+<!-- Library -->
+
+
+<section class="panel" id="booksPanel">
+  <h3>Library books</h3>
+
+  <form id="bookForm" class="admin-only">
+    <div class="form-grid">
+      <div class="field">
+        <label for="bkTitle">Title *</label>
+        <input id="bkTitle" required maxlength="150">
+      </div>
+      <div class="field">
+        <label for="bkAuthor">Author</label>
+        <input id="bkAuthor" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="bkCategory">Category</label>
+        <input id="bkCategory" maxlength="40" list="bookCategories" placeholder="e.g. Story">
+        <datalist id="bookCategories">
+          <option value="Textbook">
+          <option value="Story">
+          <option value="Poetry">
+          <option value="Science">
+          <option value="History">
+          <option value="Religion">
+          <option value="Dictionary">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="bkIsbn">ISBN</label>
+        <input id="bkIsbn" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="bkShelf">Shelf</label>
+        <input id="bkShelf" maxlength="20" placeholder="e.g. A-3">
+      </div>
+      <div class="field">
+        <label for="bkCopies">Copies *</label>
+        <input id="bkCopies" type="number" min="1" max="1000" value="1" required>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add book</button>
+    </div>
+  </form>
+
+  <input class="search" id="bookSearch" type="search" placeholder="Search by title, author or category" style="margin-top:14px">
+
+  <div class="table-wrap">
+    <table>
+      <thead id="bookHead"></thead>
+      <tbody id="bookTable"></tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="panel admin-only" id="issuePanel">
+  <h3>Book issue and return</h3>
+
+  <form id="issueForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="isBook">Book *</label>
+        <select id="isBook" required></select>
+      </div>
+      <div class="field">
+        <label for="isType">Borrower</label>
+        <select id="isType">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+      </div>
+      <div class="field" id="isStudentBox">
+        <label for="isStudent">Student *</label>
+        <select id="isStudent"></select>
+      </div>
+      <div class="field" id="isTeacherBox" style="display:none">
+        <label for="isTeacher">Teacher *</label>
+        <select id="isTeacher"></select>
+      </div>
+    </div>
+    <p class="hint" id="libraryRules"></p>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Issue book</button>
+    </div>
+  </form>
+
+  <div class="list-tools" style="margin-top:16px">
+    <label for="issueStatus">Show</label>
+    <select id="issueStatus">
+      <option value="out">Books that are out</option>
+      <option value="overdue">Overdue</option>
+      <option value="fines">Unpaid fines</option>
+      <option value="returned">Returned</option>
+      <option value="all">All</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="issueHead"></thead>
+      <tbody id="issueTable"></tbody>
+    </table>
+  </div>
+
+  <form id="librarySettingsForm" style="margin-top:20px">
+    <h4 class="form-subtitle">Library rules</h4>
+    <div class="form-grid">
+      <div class="field">
+        <label for="lsDays">Days a book can be kept</label>
+        <input id="lsDays" type="number" min="1" max="90" required>
+      </div>
+      <div class="field">
+        <label for="lsFine">Fine per late day (৳)</label>
+        <input id="lsFine" type="number" min="0" max="1000" required>
+      </div>
+      <div class="field">
+        <label for="lsMax">Books one person can hold</label>
+        <input id="lsMax" type="number" min="1" max="20" required>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn outline" type="submit">Save rules</button>
+    </div>
+  </form>
+</section>
+
+
+<section class="panel student-only" id="myLibraryPanel">
+  <h3>My library books</h3>
+  <p class="hint" id="myLibraryRules"></p>
+  <div class="table-wrap">
+    <table>
+      <thead id="myLibHead"></thead>
+      <tbody id="myLibTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}

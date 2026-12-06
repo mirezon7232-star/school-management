@@ -1,0 +1,66 @@
+{{define "exams_panel"}}
+
+<section class="panel admin-only" id="examsPanel">
+  <h3>Exams</h3>
+
+  <form id="examForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="exName">Exam name *</label>
+        <input id="exName" required maxlength="50" list="examNames" placeholder="e.g. Annual">
+        <datalist id="examNames">
+          <option value="Class Test">
+          <option value="Half Yearly">
+          <option value="Pre-test">
+          <option value="Test">
+          <option value="Model Test">
+          <option value="Annual">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="exYear">Year *</label>
+        <input id="exYear" type="number" min="2000" max="2100" required>
+      </div>
+      <div class="field">
+        <label for="exStart">Start date</label>
+        <input id="exStart" type="date">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Create exam</button>
+    </div>
+  </form>
+
+  <p class="hint">Students can see a result only after you press Publish.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="examHead"></thead>
+      <tbody id="examTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}
+
+{{define "grades_panel"}}
+
+<section class="panel admin-only" id="gradesPanel">
+  <h3>Grade system</h3>
+  <p class="hint">A student gets a grade if their marks are at or above "From %". The last grade must start at 0 with 0 points (that is fail).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>FROM %</th><th>GRADE</th><th>POINT</th><th></th></tr>
+      </thead>
+      <tbody id="gradeTable"></tbody>
+    </table>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn outline" type="button" id="gradeAdd">Add a grade</button>
+    <button class="btn outline" type="button" id="gradeDefault">Use Bangladesh default</button>
+    <button class="btn primary" type="button" id="gradeSave">Save grade system</button>
+  </div>
+</section>
+{{end}}

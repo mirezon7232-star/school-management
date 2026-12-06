@@ -1,0 +1,128 @@
+
+.att-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 10px 0 0;
+}
+
+.report-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.report-chip {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid #c5d0db;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 110px;
+}
+
+.report-chip strong {
+  display: block;
+  font-size: 22px;
+  color: var(--navy);
+}
+
+.report-chip span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.report-chip.c-present { border-top-color: var(--green); }
+.report-chip.c-late    { border-top-color: var(--gold); }
+.report-chip.c-absent  { border-top-color: var(--red); }
+.report-chip.c-percent { border-top-color: var(--navy); }
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-badge.s-present { background: #e3f4ec; color: var(--green); }
+.status-badge.s-late    { background: #fff6e0; color: #8a5a00; }
+.status-badge.s-absent  { background: #fff0ee; color: var(--red); }
+.status-badge.s-none    { background: #eef2f6; color: var(--muted); }
+
+tr.row-absent td {
+  background: #fffafa;
+}
+
+
+table.register {
+  font-size: 12px;
+}
+
+table.register th,
+table.register td {
+  padding: 5px 4px;
+  text-align: center;
+  min-width: 24px;
+}
+
+table.register .register-name {
+  text-align: left;
+  white-space: nowrap;
+  min-width: 150px;
+  position: sticky;
+  left: 0;
+  background: white;
+}
+
+table.register .weekend {
+  background: #f1f4f7;
+  color: #9aa8b6;
+}
+
+table.register .m-present { color: var(--green); font-weight: 800; }
+table.register .m-late    { color: #8a5a00; font-weight: 800; background: #fff9ea; }
+table.register .m-absent  { color: var(--red); font-weight: 800; background: #fff3f1; }
+
+table.register .register-percent {
+  font-weight: 800;
+}
+
+tr.row-low .register-name,
+tr.row-low .register-percent {
+  color: var(--red);
+}
+
+.low-warning {
+  color: var(--red);
+}
+
+
+
+.report-print {
+  padding: 16px;
+}
+
+.report-print h2 {
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+@media print {
+
+  .report-print .table-wrap {
+    overflow: visible !important;
+  }
+
+  .report-print table.register {
+    font-size: 9px;
+  }
+
+  .report-print table.register th,
+  .report-print table.register td {
+    padding: 2px;
+    min-width: 0;
+    border: 1px solid #999;
+  }
+}

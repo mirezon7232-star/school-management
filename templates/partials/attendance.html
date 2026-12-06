@@ -1,0 +1,37 @@
+{{define "attendance_panel"}}
+
+<section class="panel admin-only" id="attendancePanel">
+  <h3>Take attendance</h3>
+  <p class="hint">Only the class teacher of a section can take its attendance.</p>
+
+  <div class="filter-row">
+    <div class="field">
+      <label for="attDate">Date</label>
+      <input id="attDate" type="date">
+    </div>
+
+   
+    <div class="field">
+      <label for="attGroup">Class &amp; section</label>
+      <select id="attGroup"></select>
+    </div>
+
+    <button class="btn outline" type="button" id="attAllPresent">✅ Everyone present</button>
+  </div>
+
+  <p class="hint" id="attHint"></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="attHead"></thead>
+      <tbody id="attTable"></tbody>
+    </table>
+  </div>
+
+  <p class="att-count" id="attCount"></p>
+
+  <div class="form-actions">
+    <button class="btn primary" type="button" id="attSave">💾 Save attendance</button>
+  </div>
+</section>
+{{end}}

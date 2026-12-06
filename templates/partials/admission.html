@@ -1,0 +1,89 @@
+{{define "admission_form"}}
+
+<section class="admission-public" id="admission">
+  <div class="admission-inner">
+    <h2>Apply for admission</h2>
+    <p class="muted">Fill in this form. The school office will check it and call the guardian.</p>
+
+    <div id="applyMessage" class="message" role="alert"></div>
+
+    <form id="applyForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="apName">Student's full name *</label>
+          <input id="apName" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="apClass">Class wanted *</label>
+          <select id="apClass" required></select>
+        </div>
+        <div class="field">
+          <label for="apGender">Gender</label>
+          <select id="apGender">
+            <option value="">Choose</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apDob">Date of birth</label>
+          <input id="apDob" type="date">
+        </div>
+        <div class="field">
+          <label for="apPrevSchool">Previous school</label>
+          <input id="apPrevSchool" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="apAddress">Address</label>
+          <input id="apAddress" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="apFather">Father's name</label>
+          <input id="apFather" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="apMother">Mother's name</label>
+          <input id="apMother" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="apGuardian">Guardian's name *</label>
+          <input id="apGuardian" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="apGuardianPhone">Guardian's phone *</label>
+          <input id="apGuardianPhone" required maxlength="20" placeholder="01XXXXXXXXX">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Send application</button>
+      </div>
+    </form>
+  </div>
+</section>
+{{end}}
+
+{{define "admission_panel"}}
+<!-- Admission applications (admin) -->
+<section class="panel admin-only" id="admissionPanel">
+  <h3>Admission applications</h3>
+
+  <div class="list-tools">
+    <label for="admissionStatus">Show</label>
+    <select id="admissionStatus">
+      <option value="pending">Waiting</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+      <option value="">All</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="admissionHead"></thead>
+      <tbody id="admissionTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}

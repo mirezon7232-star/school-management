@@ -1,0 +1,49 @@
+{{define "subjects_panel"}}
+
+<section class="panel admin-only" id="subjectsPanel">
+  <h3>Subjects</h3>
+
+  <div class="list-tools">
+    <label for="sbClass">Class</label>
+    <select id="sbClass"></select>
+  </div>
+
+  <form id="subjectForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="sbName">Subject name *</label>
+        <input id="sbName" required maxlength="60" placeholder="e.g. Mathematics">
+      </div>
+      <div class="field">
+        <label for="sbCode">Code</label>
+        <input id="sbCode" maxlength="10" placeholder="e.g. 109">
+      </div>
+      <div class="field">
+        <label for="sbFull">Full marks *</label>
+        <input id="sbFull" type="number" min="1" max="1000" value="100" required>
+      </div>
+      <!-- group -->
+      <div class="field">
+        <label for="sbGroup">Group</label>
+        <select id="sbGroup"></select>
+      </div>
+      <div class="field">
+        <label for="sbOptional">
+          <input id="sbOptional" type="checkbox">
+          Optional (4th) subject
+        </label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add subject</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="subjectHead"></thead>
+      <tbody id="subjectTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}

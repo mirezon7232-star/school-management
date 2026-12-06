@@ -1,0 +1,81 @@
+{{define "teacher_extra_fields"}}
+
+<input type="hidden" id="tEditUsername">
+
+<h4 class="form-subtitle">More about the teacher</h4>
+
+<div class="form-grid">
+  <div class="field">
+    <label for="tNameBangla">Name (Bangla)</label>
+    <input id="tNameBangla" maxlength="100" placeholder="বাংলায় নাম">
+  </div>
+
+  <div class="field">
+    <label for="tDesignation">Designation</label>
+    <select id="tDesignation">
+      <option>Assistant Teacher</option>
+      <option>Senior Teacher</option>
+      <option>Lecturer</option>
+      <option>Assistant Head Teacher</option>
+      <option>Head Teacher</option>
+      <option>Principal</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="tPhone">Phone</label>
+    <input id="tPhone" maxlength="20" placeholder="01XXXXXXXXX">
+  </div>
+
+  <div class="field">
+    <label for="tEmail">Email</label>
+    <input id="tEmail" type="email" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="tGender">Gender</label>
+    <select id="tGender">
+      <option value="">Choose</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="tDob">Date of birth</label>
+    <input id="tDob" type="date">
+  </div>
+
+  <div class="field">
+    <label for="tBlood">Blood group</label>
+    <select id="tBlood">
+      <option value="">Unknown</option>
+      <option>A+</option>
+      <option>A-</option>
+      <option>B+</option>
+      <option>B-</option>
+      <option>AB+</option>
+      <option>AB-</option>
+      <option>O+</option>
+      <option>O-</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="tQualification">Qualification</label>
+    <input id="tQualification" maxlength="150" placeholder="e.g. M.Sc in Mathematics">
+  </div>
+
+  <div class="field">
+    <label for="tJoining">Joining date</label>
+    <input id="tJoining" type="date">
+  </div>
+
+  <div class="field">
+    <label for="tAddress">Address</label>
+    <input id="tAddress" maxlength="200">
+  </div>
+</div>
+{{end}}

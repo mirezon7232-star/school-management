@@ -1,0 +1,428 @@
+{{define "dashboard_page"}}
+
+
+<section id="dashboard" class="dashboard">
+
+  <header class="db-top">
+    <a class="db-brand" href="#" onclick="openPage('home'); return false;">
+      <img src="/static/img/logo.png" alt="logo">
+      <div>
+        <strong>Bimanbandar High School</strong>
+        <small>School Management</small>
+      </div>
+    </a>
+
+    <div class="db-top-right">
+      <span class="db-user" id="welcomeUser"></span>
+      <img class="db-avatar" id="topPhoto" src="" alt="" onclick="openPage('home')">
+
+      <button class="db-dots" type="button" onclick="toggleMenu(event)" aria-label="Menu">⋮</button>
+      <div class="db-menu" id="dbMenu"></div>
+    </div>
+  </header>
+
+  <main class="db-main">
+
+    <div class="page-bar" id="pageBar">
+      <button type="button" class="back-btn" onclick="openPage('home')">← Back</button>
+      <h2 id="pageTitle"></h2>
+    </div>
+
+    <div id="dashMessage" class="message" role="status"></div>
+
+    <div id="credBox" class="cred" role="status">
+    <strong id="credTitle"></strong>
+
+    <div class="row">Username: <code id="credUser"></code></div>
+    <div class="row">Password: <code id="credPass"></code></div>
+
+    <p class="hint">
+      Save these details now. For a student the password is the Registration No.
+    </p>
+
+    <button class="btn outline" type="button" onclick="copyCreds()">Copy</button>
+    <button class="btn primary" type="button" onclick="hideCreds()">Done</button>
+  </div>
+
+    <div class="page" id="page-home">
+      <section class="profile-card">
+        <div class="profile-photo-box">
+          <img id="profilePhoto" class="profile-photo" src="" alt="My photo">
+          <div id="profileInitials" class="profile-initials"></div>
+          <label class="photo-btn" title="Change photo">
+            📷
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+          </label>
+        </div>
+
+        <div class="profile-text">
+          <span class="role-badge" id="roleLabel">—</span>
+          <h2 id="profileName"></h2>
+          <div class="profile-info" id="profileInfo"></div>
+        </div>
+      </section>
+
+      <h3 class="key-title">Options</h3>
+      <div class="key-grid" id="keyGrid"></div>
+    </div>
+
+    <!-- Dashboard  -->
+    <div class="page" id="page-overview">
+      {{template "dashboard_cards" .}}
+    </div>
+
+    <!-- Notice Board  -->
+    <div class="page" id="page-notices">
+      {{template "notice_board_panel" .}}
+      {{template "notice_admin_panel" .}}
+    </div>
+
+    <!-- My Information (student)  -->
+    <div class="page" id="page-myinfo">
+      <section class="panel student-only" id="myInfoPanel">
+      <h3>My information</h3>
+      <div class="checklist" id="myInfo"></div>
+
+      <button class="btn outline" type="button" onclick="openMyProfile()" style="margin-top:12px">
+        View my profile and ID card
+      </button>
+    </section>
+    </div>
+
+    <!-- Add Student (admin) -->
+    <div class="page" id="page-student-add">
+      <section class="panel admin-only" id="studentFormPanel">
+      <h3 id="formTitle">＋ Add a student</h3>
+
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="name">Student name *</label>
+            <input
+              id="name"
+              required
+              maxlength="100"
+              placeholder="Full name"
+            >
+          </div>
+
+          <div class="field">
+            <label for="regNo">Registration No *</label>
+            <input
+              id="regNo"
+              required
+              minlength="3"
+              maxlength="30"
+              pattern="[A-Za-z0-9/-]{3,30}"
+              placeholder="e.g. 2026001"
+            >
+          </div>
+
+          <div class="field">
+            <label for="roll">Roll number *</label>
+            <input
+              id="roll"
+              type="number"
+              min="1"
+              required
+              placeholder="e.g. 12"
+            >
+          </div>
+
+          <div class="field">
+            <label for="className">Class *</label>
+            <select id="className" required></select>
+          </div>
+
+          <div class="field">
+            <label for="section">Section *</label>
+            <select id="section" required></select>
+          </div>
+
+          <div class="field">
+            <label for="guardian">Guardian name</label>
+            <input
+              id="guardian"
+              maxlength="100"
+              placeholder="Parent or guardian"
+            >
+          </div>
+
+        </div>
+
+        {{template "student_extra_fields" .}}
+        {{template "guardian_fields" .}}
+
+        <p class="hint">
+          Student login: <b>Username</b> = student name,
+          <b>Password</b> = Registration No.
+        </p>
+
+        <div class="form-actions">
+          <button class="btn primary" id="saveButton" type="submit">
+            Save student
+          </button>
+
+          <button
+            class="btn outline"
+            type="button"
+            onclick="resetStudentForm()"
+          >
+            Clear form
+          </button>
+        </div>
+      </form>
+    </section>
+    </div>
+
+    <!-- Student List  -->
+    <div class="page" id="page-students">
+      <section class="panel">
+
+      <div
+        style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"
+      >
+        <h3>Student directory</h3>
+
+        <button class="btn outline" onclick="loadStudents()">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <input
+        class="search"
+        id="searchInput"
+        type="search"
+        placeholder="Search students…"
+      >
+
+      {{template "student_list_tools" .}}
+
+      <div class="table-wrap">
+        <table>
+          <thead id="studentHead"></thead>
+
+          <tbody id="studentTable">
+            <tr>
+              <td colspan="2">Loading…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="hint" id="tableHint"></p>
+
+    </section>
+    </div>
+
+
+    <div class="page" id="page-student-info">
+      <section class="panel">
+        <h3>1. Choose a class</h3>
+        <div class="info-buttons" id="infoClassButtons"></div>
+      </section>
+
+      <section class="panel" id="infoSectionStep">
+        <h3 id="infoSectionTitle">2. Choose a section</h3>
+        <div class="info-buttons" id="infoSectionButtons"></div>
+      </section>
+
+      <section class="panel" id="infoTableStep">
+        <h3 id="infoTableTitle"></h3>
+        <div class="table-wrap">
+          <table>
+            <thead id="infoHead"></thead>
+            <tbody id="infoTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  
+    <div class="page" id="page-passwords">
+      <section class="panel">
+        <div class="log-filters">
+          <button type="button" class="pw-filter active" data-role="">All</button>
+          <button type="button" class="pw-filter" data-role="Teacher">👨‍🏫 Teachers</button>
+          <button type="button" class="pw-filter" data-role="Student">🎓 Students</button>
+          <button type="button" class="pw-filter" data-role="Admin">🛡️ Admin</button>
+        </div>
+
+        <input class="search" id="pwSearch" type="search" placeholder="Search by name, login or password…">
+        <p class="hint" id="pwCount"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="pwHead"></thead>
+            <tbody id="pwTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Teacher Attendance -->
+    <div class="page" id="page-teacher-att">
+      {{template "teacher_attendance_panel" .}}
+    </div>
+
+  
+    <div class="page" id="page-my-att">
+      {{template "my_teacher_attendance_panel" .}}
+    </div>
+
+    <!-- ===== Admission ===== -->
+    <div class="page" id="page-admission">
+      {{template "admission_panel" .}}
+    </div>
+
+
+    <!-- ===== Guardians ===== -->
+    <div class="page" id="page-guardians">
+      {{template "guardians_panel" .}}
+    </div>
+
+    <!-- ===== Teachers ===== -->
+    <div class="page" id="page-teachers">
+      <section class="panel" id="teachersPanel">
+      <h3>Teachers</h3>
+
+      <form id="teacherForm" class="admin-only">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="tName">Teacher name *</label>
+            <input id="tName" required maxlength="100" placeholder="Full name">
+          </div>
+
+          <div class="field">
+            <label for="tSubject">Subject</label>
+            <input id="tSubject" maxlength="100" placeholder="e.g. Mathematics">
+          </div>
+
+          <div class="field">
+            <label for="tUser">Teacher ID * (e.g. t021)</label>
+            <input
+              id="tUser"
+              required
+              minlength="3"
+              maxlength="30"
+              autocomplete="off"
+              placeholder="t021"
+            >
+          </div>
+
+          <div class="field">
+            <label for="tPass">Password * (at least 4 characters, e.g. the Teacher ID)</label>
+            <input
+              id="tPass"
+              type="text"
+              required
+              minlength="4"
+              maxlength="72"
+              autocomplete="new-password"
+            >
+          </div>
+
+        </div>
+
+
+        {{template "teacher_extra_fields" .}}
+
+        <p class="hint">
+          A teacher you add becomes an admin: they can manage students
+          and teachers. Only add people you trust.
+        </p>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="tSaveButton">Add teacher</button>
+
+
+          <button class="btn outline" type="button" id="tCancelEdit" style="display:none" onclick="cancelTeacherEdit()">
+            Cancel edit
+          </button>
+        </div>
+      </form>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead id="teacherHead"></thead>
+          <tbody id="teacherTable"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+
+
+    <!-- ===== Teacher Schedule ===== -->
+    <div class="page" id="page-schedule">
+      {{template "teacher_schedule_panel" .}}
+    </div>
+
+
+    <!-- ===== Attendance ===== -->
+    <div class="page" id="page-attendance">
+      {{template "attendance_panel" .}}
+      {{template "my_attendance_panel" .}}
+      {{template "attendance_report_panel" .}}
+    </div>
+
+    <!-- ===== Exam & Result ===== -->
+    <div class="page" id="page-exams">
+      {{template "exams_panel" .}}
+      {{template "subjects_panel" .}}
+      {{template "grades_panel" .}}
+      {{template "marks_panel" .}}
+      {{template "results_panel" .}}
+      {{template "my_results_panel" .}}
+    </div>
+
+
+    <!-- ===== Class & Routine ===== -->
+    <div class="page" id="page-classes">
+      {{template "classes_panel" .}}
+      {{template "academic_year_panel" .}}
+      {{template "sections_panel" .}}
+      {{template "groups_panel" .}}
+      {{template "syllabus_panel" .}}
+      {{template "student_academic_panels" .}}
+    </div>
+
+
+
+    <!-- ===== Library ===== -->
+    <div class="page" id="page-library">
+      {{template "library_panels" .}}
+    </div>
+
+    <!-- ===== Change Password ===== -->
+    <div class="page" id="page-password">
+      <section class="panel" id="passwordPanel">
+      <h3>Change my password</h3>
+
+      <form id="passwordForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="oldPass">Current password *</label>
+            <input id="oldPass" type="password" required maxlength="72" autocomplete="current-password">
+          </div>
+
+          <div class="field">
+            <label for="newPass">New password * (at least 6 characters)</label>
+            <input id="newPass" type="password" required minlength="6" maxlength="72" autocomplete="new-password">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Change password</button>
+        </div>
+      </form>
+    </section>
+    </div>
+
+  </main>
+</section>
+{{end}}

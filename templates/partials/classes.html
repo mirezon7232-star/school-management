@@ -1,0 +1,35 @@
+{{define "classes_panel"}}
+<!-- Classes-->
+<section class="panel" id="classesPanel">
+  <h3>Classes</h3>
+
+  <form id="classForm" class="admin-only">
+    <div class="form-grid">
+      <div class="field">
+        <label for="newClassName">Class name *</label>
+        <input id="newClassName" required maxlength="50" placeholder="e.g. Class Six (B)">
+      </div>
+      <div class="field">
+        <label for="classLevel">Level</label>
+        <select id="classLevel">
+          <option>Pre-primary</option>
+          <option>Primary</option>
+          <option selected>Secondary</option>
+          <option>Higher Secondary</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add class</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="classHead"></thead>
+      <tbody id="classTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}

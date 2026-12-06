@@ -1,0 +1,43 @@
+{{define "dashboard_cards"}}
+
+<p class="muted academic-year-line" id="dbYear"></p>
+
+
+<div class="count-boxes">
+  <div class="count-box">
+    <strong id="dbStudents">0</strong>
+    <span>Students</span>
+  </div>
+  <div class="count-box">
+    <strong id="dbTeachers">0</strong>
+    <span>Teachers</span>
+  </div>
+  <div class="count-box">
+    <strong id="dbClasses">0</strong>
+    <span>Classes</span>
+  </div>
+</div>
+
+<div class="two-columns">
+
+
+  <section class="panel">
+    <h3>Today's attendance</h3>
+    <div class="muted" id="dbAttDate"></div>
+
+    <div class="attendance-bar">
+      <div class="bar-present" id="barPresent"></div>
+      <div class="bar-late" id="barLate"></div>
+      <div class="bar-absent" id="barAbsent"></div>
+    </div>
+
+    <div class="bar-legend">
+      <span><i class="dot bar-present"></i>Present <b id="dbPresent">0</b></span>
+      <span><i class="dot bar-late"></i>Late <b id="dbLate">0</b></span>
+      <span><i class="dot bar-absent"></i>Absent <b id="dbAbsent">0</b></span>
+      <span><i class="dot gray"></i>Not marked <b id="dbNotMarked">0</b></span>
+    </div>
+
+  </section>
+</div>
+{{end}}

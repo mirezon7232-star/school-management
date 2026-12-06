@@ -1,0 +1,159 @@
+{{define "academic_year_panel"}}
+
+<section class="panel admin-only" id="academicYearPanel">
+  <h3>Academic years</h3>
+
+  <form id="yearForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="yrName">Year name *</label>
+        <input id="yrName" required maxlength="20" placeholder="e.g. 2027">
+      </div>
+      <div class="field">
+        <label for="yrStart">Starts *</label>
+        <input id="yrStart" type="date" required>
+      </div>
+      <div class="field">
+        <label for="yrEnd">Ends *</label>
+        <input id="yrEnd" type="date" required>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add academic year</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="yearHead"></thead>
+      <tbody id="yearTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}
+
+{{define "sections_panel"}}
+<section class="panel admin-only" id="sectionsPanel">
+  <h3>Sections</h3>
+
+  <div class="list-tools">
+    <label for="secClass">Class</label>
+    <select id="secClass"></select>
+  </div>
+
+  <form id="sectionForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="secName">Section name *</label>
+        <input id="secName" required maxlength="20" placeholder="e.g. A">
+      </div>
+      <div class="field">
+        <label for="secCapacity">Seats (0 = no limit)</label>
+        <input id="secCapacity" type="number" min="0" max="500" value="40">
+      </div>
+      <div class="field">
+        <label for="secRoom">Room</label>
+        <input id="secRoom" maxlength="30" placeholder="e.g. 204">
+      </div>
+      <div class="field">
+        <label for="secTeacher">Class teacher</label>
+        <select id="secTeacher"></select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add section</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="secHead"></thead>
+      <tbody id="secTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}
+
+{{define "groups_panel"}}
+<!-- Group management - static/js/groups.js -->
+<section class="panel admin-only" id="groupsPanel">
+  <h3>Groups</h3>
+  <p class="hint">Usually for Class Nine to Twelve. A subject can belong to one group (see Subjects), and a student's GPA uses only their group's subjects.</p>
+
+  <div class="list-tools">
+    <label for="grpClass">Class</label>
+    <select id="grpClass"></select>
+  </div>
+
+  <form id="groupForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="grpName">Group name *</label>
+        <input id="grpName" required maxlength="30" list="groupNameList" placeholder="e.g. Science">
+        <datalist id="groupNameList">
+          <option value="Science">
+          <option value="Humanities">
+          <option value="Business Studies">
+        </datalist>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Add group</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="grpHead"></thead>
+      <tbody id="grpTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}
+
+{{define "syllabus_panel"}}
+<!-- Syllabus (admin) - static/js/syllabus.js -->
+<section class="panel admin-only" id="syllabusPanel">
+  <h3>Syllabus</h3>
+
+  <form id="syllabusForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="syClass">Class *</label>
+        <select id="syClass"></select>
+      </div>
+      <div class="field">
+        <label for="sySubject">Subject *</label>
+        <select id="sySubject"></select>
+      </div>
+      <div class="field">
+        <label for="syExam">For</label>
+        <select id="syExam"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="syTopics">Topics * (one chapter or topic per line)</label>
+      <textarea id="syTopics" rows="5" maxlength="4000" required placeholder="Chapter 1: Natural numbers&#10;Chapter 2: Ratio and percentage"></textarea>
+    </div>
+    <p class="hint">Saving the same class, subject and exam again replaces the old syllabus.</p>
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Save syllabus</button>
+    </div>
+  </form>
+
+  <div id="syllabusList" style="margin-top:16px"></div>
+</section>
+{{end}}
+
+{{define "student_academic_panels"}}
+<!-- student see in his own class routine and syllabus -->
+<section class="panel student-only" id="myRoutinePanel">
+  <h3>My class routine</h3>
+  <div class="week-grid" id="myWeekGrid"></div>
+</section>
+
+<section class="panel student-only" id="mySyllabusPanel">
+  <h3>My syllabus</h3>
+  <div id="mySyllabusList"></div>
+</section>
+{{end}}

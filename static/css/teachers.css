@@ -1,0 +1,136 @@
+
+
+.today-box {
+  background: #f4f8fc;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.day-column {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 120px;
+}
+
+.day-name {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.day-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.period-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  padding: 7px 24px 7px 9px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.period-time {
+  color: var(--muted);
+}
+
+.period-subject {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.period-teacher {
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.period-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+}
+
+.period-remove:hover {
+  color: var(--red);
+}
+
+
+.routine-print {
+  padding: 20px;
+}
+
+.routine-print h2,
+.routine-print h3 {
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+.routine-print table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.routine-print th,
+.routine-print td {
+  border: 1px solid #333;
+  padding: 6px;
+  text-align: center;
+  vertical-align: top;
+}
+
+.routine-print th {
+  background: #eef2f6;
+}
+
+.routine-print tr > th:first-child {
+  width: 90px;
+}
+
+.routine-cell + .routine-cell {
+  border-top: 1px dashed #999;
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.routine-date {
+  text-align: right;
+  font-size: 11px;
+  color: #555;
+}
+
+@media (max-width: 860px) {
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-column {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,75 @@
+{{define "attendance_report_panel"}}
+<!-- Attendance report (admin)  -->
+<section class="panel admin-only" id="reportPanel">
+  <h3>Attendance reports</h3>
+
+  <div class="filter-row">
+    <div class="field">
+      <label for="rpType">Report type</label>
+      <select id="rpType">
+        <option value="daily">Daily</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+
+    <div class="field" id="rpDateBox">
+      <label for="rpDate">Date</label>
+      <input id="rpDate" type="date">
+    </div>
+
+    <div class="field" id="rpMonthBox" style="display:none">
+      <label for="rpMonth">Month</label>
+      <input id="rpMonth" type="month">
+    </div>
+
+    <div class="field" id="rpClassBox">
+      <label for="rpClass">Class</label>
+      <select id="rpClass">
+        <option value="">All classes</option>
+      </select>
+    </div>
+
+    <button class="btn primary" type="button" id="rpShow">Show report</button>
+    <button class="btn outline" type="button" id="rpPrint">Print</button>
+    <button class="btn outline" type="button" id="rpCsv">Download CSV</button>
+  </div>
+
+
+  <div id="reportOutput"></div>
+</section>
+{{end}}
+
+{{define "my_attendance_panel"}}
+
+<section class="panel student-only" id="myAllAttendancePanel">
+  <h3>My attendance (all days)</h3>
+
+  <div class="count-boxes">
+    <div class="count-box"><strong id="maPresent">0</strong><span>Present</span></div>
+    <div class="count-box"><strong id="maLate">0</strong><span>Late</span></div>
+    <div class="count-box"><strong id="maAbsent">0</strong><span>Absent</span></div>
+    <div class="count-box"><strong id="maPercent">0%</strong><span>Attendance</span></div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead id="maHead"></thead>
+      <tbody id="maTable"></tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="panel student-only" id="myAttendancePanel">
+  <h3>Month by month</h3>
+
+  <div class="filter-row">
+    <div class="field">
+      <label for="myAttMonth">Month</label>
+      <input id="myAttMonth" type="month">
+    </div>
+  </div>
+
+  <div id="myAttendanceOutput"></div>
+</section>
+{{end}}

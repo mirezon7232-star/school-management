@@ -1,0 +1,94 @@
+{{define "guardian_fields"}}
+
+<h4 class="form-subtitle">Guardian information</h4>
+
+<div class="form-grid">
+  <div class="field">
+    <label for="fatherName">Father's name</label>
+    <input id="fatherName" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="motherName">Mother's name</label>
+    <input id="motherName" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="guardianRelation">Guardian is the student's</label>
+    <select id="guardianRelation">
+      <option>Father</option>
+      <option>Mother</option>
+      <option>Brother</option>
+      <option>Sister</option>
+      <option>Uncle</option>
+      <option>Aunt</option>
+      <option>Grandparent</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="guardianPhone">Guardian phone</label>
+    <input id="guardianPhone" maxlength="20" placeholder="01XXXXXXXXX">
+  </div>
+
+  <div class="field">
+    <label for="guardianOccupation">Guardian occupation</label>
+    <input id="guardianOccupation" maxlength="60" placeholder="e.g. Farmer, Teacher">
+  </div>
+</div>
+{{end}}
+
+{{define "guardians_panel"}}
+<section class="panel admin-only" id="guardiansPanel">
+  <h3>Guardians</h3>
+  <p class="hint">Phone list of every student's guardian. Press Edit to change only the guardian details.</p>
+
+  <input class="search" id="guardianSearch" type="search" placeholder="Search by student, guardian or phone">
+
+
+  <form id="guardianEditForm" style="display:none; margin:14px 0">
+    <h4 class="form-subtitle" id="guardianEditTitle">Edit guardian</h4>
+    <input type="hidden" id="geStudentId">
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="geName">Guardian name</label>
+        <input id="geName" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="geRelation">Relation</label>
+        <input id="geRelation" maxlength="30">
+      </div>
+      <div class="field">
+        <label for="gePhone">Phone</label>
+        <input id="gePhone" maxlength="20">
+      </div>
+      <div class="field">
+        <label for="geOccupation">Occupation</label>
+        <input id="geOccupation" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="geFather">Father's name</label>
+        <input id="geFather" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="geMother">Mother's name</label>
+        <input id="geMother" maxlength="100">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Save guardian</button>
+      <button class="btn outline" type="button" id="geCancel">Cancel</button>
+    </div>
+  </form>
+
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead id="guardianHead"></thead>
+      <tbody id="guardianTable"></tbody>
+    </table>
+  </div>
+</section>
+{{end}}

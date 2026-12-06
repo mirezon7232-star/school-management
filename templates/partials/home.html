@@ -1,0 +1,247 @@
+{{define "home_page"}}
+<!--  home page  -->
+<div id="publicSite">
+
+
+  <div class="hp-topbar">
+    <div class="hp-wrap hp-topbar-inner">
+      <div class="hp-contact">
+        <a href="tel:+8801908236472">📞 01908236472</a>
+        <span class="hp-sep">|</span>
+        <a href="mailto:mirezon7232@gmail.com">✉ mirezon7232@gmail.com</a>
+        <span class="hp-sep">|</span>
+        <span>📍 Bimanbandar, Jashore</span>
+      </div>
+      <div class="hp-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Website">🌐</a>
+      </div>
+    </div>
+  </div>
+
+
+  <header class="hp-header" id="siteTop">
+    <div class="hp-wrap hp-header-inner">
+      <a class="hp-brand" href="#home">
+        <img src="/static/img/logo.png" alt="School logo" class="hp-logo">
+        <div>
+          <strong>Bimanbandar High School, Jashore</strong>
+          <small>Education • Discipline • Progress</small>
+        </div>
+      </a>
+
+      <button class="hp-menu-btn" type="button" aria-label="Menu" onclick="toggleHomeMenu()">☰</button>
+
+      <nav class="hp-nav" id="hpNav">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#academic">Academic</a>
+        <a href="#notices">Notice</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <button class="hp-login-btn" type="button" onclick="goLogin()">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hp-hero" id="home">
+      <div class="hp-wrap hp-hero-inner">
+        <div class="hp-hero-text">
+          <div class="hp-welcome">Welcome to</div>
+          <h1>Bimanbandar<br>High School, Jashore</h1>
+          <p>Education is the key to a brighter future</p>
+          <div class="hp-hero-actions">
+            <a class="hp-btn hp-btn-gold" href="#about">Learn More →</a>
+            <button class="hp-btn hp-btn-ghost" type="button" onclick="goLogin()">Login to Portal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- quick link card -->
+    <section class="hp-wrap hp-quick">
+      <a class="hp-quick-card" href="#about">
+        <span class="hp-qi" style="background:#0b3a8c">🎓</span>
+        <span>Our Mission<br>&amp; Vision</span>
+      </a>
+      <a class="hp-quick-card" href="#academic">
+        <span class="hp-qi" style="background:#16a34a">📖</span>
+        <span>Academic<br>Information</span>
+      </a>
+      <a class="hp-quick-card" href="#notices">
+        <span class="hp-qi" style="background:#7c3aed">📢</span>
+        <span>Latest<br>Notice</span>
+      </a>
+      <a class="hp-quick-card" href="#admission">
+        <span class="hp-qi" style="background:#ea580c">📝</span>
+        <span>Online<br>Admission</span>
+      </a>
+      <button class="hp-quick-card" type="button" onclick="goLogin('student')">
+        <span class="hp-qi" style="background:#0891b2">📊</span>
+        <span>Result &amp;<br>Student Portal</span>
+      </button>
+      <a class="hp-quick-card" href="#contact">
+        <span class="hp-qi" style="background:#0b3a8c">👤</span>
+        <span>Contact<br>Us</span>
+      </a>
+    </section>
+
+    <!-- About + Latest notice -->
+    <section class="hp-wrap hp-about" id="about">
+      <div class="hp-about-img">
+        <img src="/static/img/school-campus.jpg" alt="School campus">
+      </div>
+
+      <div class="hp-about-text">
+        <h2>About Our School</h2>
+        <p>
+          Bimanbandar High School, Jashore is a well-reputed educational
+          institution, committed to providing quality education, discipline
+          and moral values to the students. Our goal is to build a bright future
+          for every student.
+        </p>
+        <a class="hp-btn hp-btn-navy" href="#academic">Read More →</a>
+      </div>
+
+      <aside class="hp-notice-box">
+        <div class="hp-notice-head">
+          <span>📅 Latest Notice</span>
+          <a href="#notices">View All →</a>
+        </div>
+        <ul id="homeNoticeList" class="hp-notice-list">
+          <li class="hp-notice-empty">Loading…</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Mission / Academic -->
+    <section class="hp-band" id="academic">
+      <div class="hp-wrap">
+        <h2 class="hp-title">Academic Information</h2>
+        <div class="hp-grid3">
+          <article class="hp-feature">
+            <div class="hp-fi">🎯</div>
+            <h3>Our Mission</h3>
+            <p>Quality education for every student with discipline, moral values and care.</p>
+          </article>
+          <article class="hp-feature">
+            <div class="hp-fi">🏫</div>
+            <h3>Classes</h3>
+            <p>Class 6 to Class 10 with Science, Business Studies and Humanities groups.</p>
+          </article>
+          <article class="hp-feature">
+            <div class="hp-fi">💻</div>
+            <h3>Digital Portal</h3>
+            <p>Students, teachers and admin can log in to see attendance, results and notices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    {{template "public_notices" .}}
+
+    <!-- Gallery -->
+    <section class="hp-wrap hp-gallery" id="gallery">
+      <h2 class="hp-title">Gallery</h2>
+      <div class="hp-gallery-grid">
+        <img src="/static/img/school-building.jpg" alt="School gate and building">
+        <img src="/static/img/school-campus.jpg" alt="School campus">
+      </div>
+    </section>
+
+ 
+    {{template "admission_form" .}}
+
+
+    <section class="hp-band" id="contact">
+      <div class="hp-wrap hp-contact-grid">
+        <div>
+          <h2 class="hp-title" style="text-align:left">Contact Us</h2>
+          <p>📍 Bimanbandar, Jashore, Bangladesh</p>
+          <p>📞 <a href="tel:+8801908236472">01908236472</a></p>
+          <p>✉ <a href="mailto:mirezon7232@gmail.com">mirezon7232@gmail.com</a></p>
+        </div>
+        <div class="hp-portal-cta">
+          <h3>School Portal</h3>
+          <p>Students, teachers and admin can sign in here.</p>
+          <div class="hp-portal-btns">
+            <button class="hp-btn hp-btn-navy" type="button" onclick="goLogin('student')">Student</button>
+            <button class="hp-btn hp-btn-navy" type="button" onclick="goLogin('teacher')">Teacher</button>
+            <button class="hp-btn hp-btn-navy" type="button" onclick="goLogin('admin')">Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hp-footer">
+    <div class="hp-footer-line">
+      <em>Bimanbandar High School, Jashore</em>
+      <span>|</span>
+      <em>Education for a Better Tomorrow</em>
+    </div>
+  </footer>
+</div>
+
+<!--  Login page -->
+<div id="loginPage" class="lp">
+  <div class="lp-card">
+    <div class="lp-side">
+      <a class="lp-back" href="#home" onclick="leaveLogin()">← Back to home</a>
+      <img src="/static/img/logo.png" alt="School logo" class="lp-logo">
+      <h2>Bimanbandar High School, Jashore</h2>
+      <p>Education • Discipline • Progress</p>
+    </div>
+
+    <div class="lp-form-side" id="portal">
+      <h3>Sign in to your account</h3>
+
+      <div class="lp-tabs" role="tablist">
+        <button type="button" class="lp-tab active" data-role="student" role="tab" aria-selected="true">
+          <span>🎓</span>Student
+        </button>
+        <button type="button" class="lp-tab" data-role="teacher" role="tab" aria-selected="false">
+          <span>👨‍🏫</span>Teacher
+        </button>
+        <button type="button" class="lp-tab" data-role="admin" role="tab" aria-selected="false">
+          <span>🛡️</span>Admin
+        </button>
+      </div>
+
+      <div id="loginMessage" class="message" role="alert"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="username" id="usernameLabel">Your name</label>
+          <input id="username" name="sm-user" autocomplete="off" readonly onfocus="unlockField(this)" ontouchstart="unlockField(this)" required placeholder="Enter username">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="pass-box">
+            <input id="password" name="sm-pass" type="password" autocomplete="new-password" readonly onfocus="unlockField(this)" ontouchstart="unlockField(this)" required placeholder="Enter password">
+            <button type="button" class="pass-eye" id="passToggle" onclick="togglePassword()" aria-label="Show password" title="Show password">
+            
+              <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="hp-btn hp-btn-navy lp-submit" id="loginButton" type="submit">
+          Login as Student →
+        </button>
+      </form>
+
+      <p class="hint" id="loginHint">
+        Use the username and password your school gave you.
+      </p>
+    </div>
+  </div>
+</div>
+{{end}}

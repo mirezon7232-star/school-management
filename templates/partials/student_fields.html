@@ -1,0 +1,73 @@
+{{define "student_extra_fields"}}
+
+<h4 class="form-subtitle">More about the student</h4>
+
+<div class="form-grid">
+  <div class="field">
+    <label for="nameBangla">Name (Bangla)</label>
+    <input id="nameBangla" maxlength="100" placeholder="বাংলায় নাম">
+  </div>
+
+  <div class="field">
+    <label for="religion">Religion</label>
+    <select id="religion">
+      <option value="">Choose</option>
+      <option>Islam</option>
+      <option>Hinduism</option>
+      <option>Buddhism</option>
+      <option>Christianity</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+ 
+  <div class="field">
+    <label for="studentGroup">Group</label>
+    <input id="studentGroup" maxlength="30" placeholder="e.g. Science" list="groupOptions">
+  </div>
+
+  <div class="field">
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Choose</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="dateOfBirth">Date of birth</label>
+    <input id="dateOfBirth" type="date">
+  </div>
+
+  <div class="field">
+    <label for="bloodGroup">Blood group</label>
+    <select id="bloodGroup">
+      <option value="">Unknown</option>
+      <option>A+</option>
+      <option>A-</option>
+      <option>B+</option>
+      <option>B-</option>
+      <option>AB+</option>
+      <option>AB-</option>
+      <option>O+</option>
+      <option>O-</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="studentPhone">Student phone</label>
+    <input id="studentPhone" maxlength="20" placeholder="01XXXXXXXXX">
+  </div>
+
+  <div class="field">
+    <label for="address">Address</label>
+    <input id="address" maxlength="200" placeholder="Village/Road, Upazila, District">
+  </div>
+</div>
+
+
+<datalist id="classOptions"></datalist>
+<datalist id="groupOptions"></datalist>
+{{end}}

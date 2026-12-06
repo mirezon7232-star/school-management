@@ -1,0 +1,80 @@
+{{define "notice_board_panel"}}
+<!-- Notice board  -->
+<section class="panel" id="noticeBoardPanel" style="margin-bottom:22px">
+  <div class="notice-head">
+    <h3>Notice board</h3>
+    <div class="notice-tabs" role="tablist">
+      <button type="button" class="notice-tab active" data-type="">All</button>
+      <button type="button" class="notice-tab" data-type="school">School</button>
+      <button type="button" class="notice-tab" data-type="exam">Exam</button>
+      <button type="button" class="notice-tab" data-type="holiday">Holiday</button>
+    </div>
+  </div>
+  <div id="noticeList"></div>
+</section>
+{{end}}
+
+{{define "notice_admin_panel"}}
+
+<section class="panel admin-only" id="noticeAdminPanel">
+  <h3>Post a notice</h3>
+
+  <form id="noticeForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="ntType">Notice type *</label>
+        <select id="ntType">
+          <option value="school">School notice</option>
+          <option value="exam">Exam notice</option>
+          <option value="holiday">Holiday notice</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ntAudience">Who can see it</label>
+        <select id="ntAudience">
+          <option value="all">Everyone (also on the website)</option>
+          <option value="students">Students and teachers</option>
+          <option value="teachers">Teachers only</option>
+        </select>
+      </div>
+      <div class="field nt-holiday" style="display:none">
+        <label for="ntFrom">Holiday from *</label>
+        <input id="ntFrom" type="date">
+      </div>
+      <div class="field nt-holiday" style="display:none">
+        <label for="ntTo">Holiday to</label>
+        <input id="ntTo" type="date">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ntTitle">Title *</label>
+      <input id="ntTitle" required maxlength="120">
+    </div>
+    <div class="field">
+      <label for="ntBody">Notice</label>
+      <textarea id="ntBody" rows="4" maxlength="3000"></textarea>
+    </div>
+    <div class="field">
+      <label for="ntPinned">
+        <input id="ntPinned" type="checkbox">
+        Keep this notice at the top
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Post notice</button>
+    </div>
+  </form>
+</section>
+{{end}}
+
+{{define "public_notices"}}
+
+<section class="public-notices" id="notices">
+  <div class="public-notices-inner">
+    <h2>Notice board</h2>
+    <div id="publicNoticeList"></div>
+  </div>
+</section>
+{{end}}
